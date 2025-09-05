@@ -3,138 +3,153 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
+import { motion } from 'framer-motion';
+import { BentoCard, BentoGrid } from '@/components/magicui/bento-grid';
+import { 
+  Beaker, 
+  Lightbulb, 
+  Target, 
+  Package, 
+  Globe, 
+  TrendingUp,
+  ArrowRight
+} from 'lucide-react';
 
 export default function ProcessOverview() {
   const t = useTranslations('process');
   const params = useParams();
   const locale = params.locale as string;
 
-  const phases = [
-    { 
-      number: '1', 
-      icon: '🔍',
-      gradient: 'from-blue-400 to-blue-600',
-      delay: 'animation-delay-0'
+  const features = [
+    {
+      Icon: Target,
+      name: t.raw('phases.1.title'),
+      description: t.raw('phases.1.description'),
+      href: `/${locale}/process#phase-1`,
+      cta: "Explorar",
+      background: (
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-400/30 via-blue-300/20 to-transparent" />
+      ),
+      className: "lg:col-span-2",
     },
-    { 
-      number: '2', 
-      icon: '💡',
-      gradient: 'from-purple-400 to-purple-600',
-      delay: 'animation-delay-100'
+    {
+      Icon: Lightbulb,
+      name: t.raw('phases.2.title'),
+      description: t.raw('phases.2.description'),
+      href: `/${locale}/process#phase-2`,
+      cta: "Descubrir",
+      background: (
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-400/30 via-purple-300/20 to-transparent" />
+      ),
+      className: "lg:col-span-1",
     },
-    { 
-      number: '3', 
-      icon: '⚗️',
-      gradient: 'from-pink-400 to-pink-600',
-      delay: 'animation-delay-200'
+    {
+      Icon: Beaker,
+      name: t.raw('phases.3.title'),
+      description: t.raw('phases.3.description'),
+      href: `/${locale}/process#phase-3`,
+      cta: "Ver proceso",
+      background: (
+        <div className="absolute inset-0 bg-gradient-to-br from-pink-400/30 via-pink-300/20 to-transparent" />
+      ),
+      className: "lg:col-span-1",
     },
-    { 
-      number: '4', 
-      icon: '📊',
-      gradient: 'from-orange-400 to-orange-600',
-      delay: 'animation-delay-300'
+    {
+      Icon: Package,
+      name: t.raw('phases.4.title'),
+      description: t.raw('phases.4.description'),
+      href: `/${locale}/process#phase-4`,
+      cta: "Producción",
+      background: (
+        <div className="absolute inset-0 bg-gradient-to-br from-orange-400/30 via-orange-300/20 to-transparent" />
+      ),
+      className: "lg:col-span-1",
     },
-    { 
-      number: '5', 
-      icon: '🚀',
-      gradient: 'from-green-400 to-green-600',
-      delay: 'animation-delay-400'
+    {
+      Icon: Globe,
+      name: t.raw('phases.5.title'),
+      description: t.raw('phases.5.description'),
+      href: `/${locale}/process#phase-5`,
+      cta: "Distribución",
+      background: (
+        <div className="absolute inset-0 bg-gradient-to-br from-green-400/30 via-green-300/20 to-transparent" />
+      ),
+      className: "lg:col-span-1",
     },
-    { 
-      number: '6', 
-      icon: '📈',
-      gradient: 'from-indigo-400 to-indigo-600',
-      delay: 'animation-delay-500'
+    {
+      Icon: TrendingUp,
+      name: t.raw('phases.6.title'),
+      description: t.raw('phases.6.description'),
+      href: `/${locale}/process#phase-6`,
+      cta: "Crecimiento",
+      background: (
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-400/30 via-indigo-300/20 to-transparent" />
+      ),
+      className: "lg:col-span-3",
     },
   ];
 
   return (
     <section className="py-24 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-0 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-10" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-10" />
+      {/* Glass-style gradient background */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-400 via-pink-400 to-orange-400 opacity-15" />
+        <div className="absolute inset-0 bg-gradient-to-tl from-blue-400 via-cyan-400 to-green-400 opacity-10" />
       </div>
 
-      <div className="container">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-            <span className="text-gradient">{t('title')}</span>
-          </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            {t('subtitle')}
-          </p>
-        </div>
+      <div className="container relative z-10 px-4 md:px-6">
+        {/* Section Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
+          {/* Glass header card */}
+          <div className="glass-gradient rounded-3xl p-8 max-w-4xl mx-auto">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white drop-shadow-lg">
+              {t('title')}
+            </h2>
+            <div className="glass-light rounded-2xl px-6 py-3 inline-block">
+              <p className="text-xl text-gray-800">
+                {t('subtitle')}
+              </p>
+            </div>
+          </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {phases.map((phase, index) => {
-            const phaseData = t.raw(`phases.${phase.number}`);
-            return (
-              <div
-                key={phase.number}
-                className={`glass-card-hover p-8 group ${phase.delay}`}
-                style={{
-                  animationDelay: `${index * 100}ms`
-                }}
-              >
-                {/* Phase header */}
-                <div className="flex items-start mb-6">
-                  <div className="relative mr-4">
-                    <div className={`w-16 h-16 bg-gradient-to-br ${phase.gradient} rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform`}>
-                      {phase.number}
-                    </div>
-                    <div className={`absolute inset-0 w-16 h-16 bg-gradient-to-br ${phase.gradient} rounded-2xl blur-xl opacity-40 group-hover:opacity-60 transition-opacity`} />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-3xl mb-2">{phase.icon}</div>
-                    <h3 className="text-xl font-bold text-gray-800">
-                      {phaseData.title}
-                    </h3>
-                  </div>
-                </div>
+        {/* Bento Grid with Glass Cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          <BentoGrid className="lg:grid-cols-3 gap-6">
+            {features.map((feature) => (
+              <BentoCard key={feature.name} {...feature} />
+            ))}
+          </BentoGrid>
+        </motion.div>
 
-                {/* Description */}
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  {phaseData.description}
-                </p>
-
-                {/* Learn more link */}
-                <Link
-                  href={`/${locale}/process#phase-${phase.number}`}
-                  className="inline-flex items-center text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600 font-medium group-hover:from-purple-600 group-hover:to-pink-600 transition-all"
-                >
-                  <span>Ver más</span>
-                  <svg 
-                    className="ml-2 w-4 h-4 text-purple-600 group-hover:translate-x-1 transition-transform" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </Link>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* CTA */}
-        <div className="text-center mt-16">
-          <Link 
-            href={`/${locale}/process`} 
-            className="btn-glass-primary"
-          >
-            <span>Conocer el proceso completo</span>
-            <svg 
-              className="ml-2 w-5 h-5" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
+        {/* CTA Section with Glass Button */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="text-center mt-16"
+        >
+          <Link href={`/${locale}/process`}>
+            <button
+              className="group inline-flex items-center gap-2 px-8 py-4 glass border-2 border-white/30 text-white rounded-2xl font-semibold shadow-2xl hover:bg-white/20 transition-all duration-300 hover:scale-105 active:scale-95"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
+              <span>Conocer el proceso completo</span>
+              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+            </button>
           </Link>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

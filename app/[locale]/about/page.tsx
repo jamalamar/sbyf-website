@@ -4,7 +4,7 @@ export default function AboutPage() {
   const t = useTranslations('about');
 
   return (
-    <div className="py-12">
+    <div className="pt-24 py-12">
       <div className="container">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl lg:text-5xl font-bold text-blue-900 mb-8 text-center">

@@ -3,6 +3,11 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
+import { motion } from 'framer-motion';
+import AnimatedGradientText from '@/components/magicui/animated-gradient-text';
+import ShimmerButton from '@/components/magicui/shimmer-button';
+import { cn } from '@/lib/utils';
+import { ChevronRight } from 'lucide-react';
 
 export default function Hero() {
   const t = useTranslations('hero');
@@ -11,69 +16,152 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-400/20 via-purple-500/20 to-pink-500/20" />
-        <div className="absolute top-0 -left-4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" />
-        <div className="absolute top-0 -right-4 w-96 h-96 bg-yellow-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float animation-delay-2000" />
-        <div className="absolute -bottom-8 left-20 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float animation-delay-4000" />
+      {/* Multi-layer gradient background for depth */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-purple-400 to-pink-400 opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-cyan-400 via-blue-400 to-indigo-400 opacity-20" />
+        <div className="absolute inset-0 bg-gradient-to-bl from-purple-400 via-pink-300 to-orange-300 opacity-20" />
       </div>
 
-      <div className="container relative z-10">
-        <div className="max-w-5xl mx-auto text-center">
+      {/* Floating glass orbs for depth */}
+      <div className="absolute inset-0">
+        <motion.div 
+          animate={{
+            y: [0, -30, 0],
+            x: [0, 20, 0],
+          }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-20 left-20 w-72 h-72 rounded-full glass opacity-30"
+        />
+        <motion.div 
+          animate={{
+            y: [0, 40, 0],
+            x: [0, -30, 0],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-40 right-20 w-96 h-96 rounded-full glass opacity-20"
+        />
+        <motion.div 
+          animate={{
+            y: [0, -20, 0],
+          }}
+          transition={{
+            duration: 18,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute bottom-20 left-1/2 w-80 h-80 rounded-full glass opacity-25"
+        />
+      </div>
+
+      <div className="container relative z-10 px-4 md:px-6">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center max-w-5xl mx-auto"
+        >
           {/* Glass card container */}
-          <div className="glass-light rounded-3xl p-12 md:p-16 backdrop-blur-xl">
-            <h1 className="text-5xl lg:text-7xl font-bold mb-6">
-              <span className="text-gradient-shine">{t('title')}</span>
-            </h1>
-            
-            <h2 className="text-2xl lg:text-3xl font-light mb-8 text-gray-700">
-              {t('subtitle')}
-            </h2>
-            
-            <p className="text-lg md:text-xl mb-10 text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              {t('description')}
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href={`/${locale}/process`} className="btn-glass-primary group">
-                <span>{t('cta')}</span>
-                <svg 
-                  className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
+          <div className="glass-gradient rounded-3xl p-8 md:p-12 lg:p-16">
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="mb-8 flex justify-center"
+            >
+              <div className="glass rounded-full px-6 py-3">
+                <span className="flex items-center gap-2 font-medium text-white">
+                  ✨ Innovación en Bebidas
+                  <ChevronRight className="w-4 h-4" />
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Main heading */}
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-5xl lg:text-7xl font-bold mb-6 text-white drop-shadow-2xl"
+            >
+              {t('title')}
+            </motion.h1>
+
+            {/* Subtitle with glass background */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mb-12 max-w-3xl mx-auto"
+            >
+              <div className="glass-light rounded-2xl px-6 py-4 inline-block">
+                <p className="text-xl lg:text-2xl text-gray-800">
+                  {t('subtitle')}
+                </p>
+              </div>
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            >
+              <Link href={`/${locale}/contact`}>
+                <button className="group px-8 py-4 glass border-2 border-white/30 text-white rounded-2xl font-semibold shadow-2xl hover:bg-white/20 transition-all duration-300 hover:scale-105 active:scale-95">
+                  <span className="flex items-center gap-2">
+                    {t('cta')}
+                    <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </button>
               </Link>
               
-              <Link href={`/${locale}/contact`} className="btn-glass-secondary group">
-                <span>{t('ctaSecondary')}</span>
-                <svg 
-                  className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
+              <Link href={`/${locale}/process`}>
+                <button className="group px-8 py-4 glass-light text-gray-800 rounded-2xl font-semibold shadow-2xl hover:bg-white/80 transition-all duration-300 hover:scale-105 active:scale-95">
+                  <span className="flex items-center gap-2">
+                    {t('ctaSecondary')}
+                    <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </button>
               </Link>
-            </div>
+            </motion.div>
           </div>
 
-          {/* Scroll indicator */}
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <svg 
-              className="w-6 h-6 text-gray-400" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        </div>
+          {/* Stats with glass cards */}
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8"
+          >
+            {[
+              { number: "100+", label: "Productos Desarrollados" },
+              { number: "50+", label: "Marcas Exitosas" },
+              { number: "15+", label: "Años de Experiencia" }
+            ].map((stat, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="glass-light rounded-2xl p-6 shadow-2xl"
+              >
+                <div className="text-3xl font-bold text-gray-800">
+                  {stat.number}
+                </div>
+                <div className="text-gray-600 mt-2">{stat.label}</div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

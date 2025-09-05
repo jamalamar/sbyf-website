@@ -14,7 +14,7 @@ export default function ProcessPage() {
   ];
 
   return (
-    <div className="py-12">
+    <div className="pt-24 py-12">
       <div className="container">
         <div className="text-center mb-12">
           <h1 className="text-4xl lg:text-5xl font-bold text-blue-900 mb-4">
