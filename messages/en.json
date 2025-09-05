@@ -1,0 +1,119 @@
+{
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "process": "Process",
+    "services": "Services",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "From Idea to Export",
+    "subtitle": "Your Comprehensive Partner in Beverages and Fermented Products",
+    "description": "We transform your vision into successful products. From conceptualization to export, we accompany you every step of the way.",
+    "cta": "Discover Our Process",
+    "ctaSecondary": "Contact Us"
+  },
+  "about": {
+    "title": "Who We Are",
+    "description": "Saints Bebidas y Fermentados (SByF) is a comprehensive product development company specializing in beverages and fermentation projects.",
+    "mission": "From the seed of an idea to becoming a brand ready for export, we accompany you at every stage of the journey, or we integrate exactly where you need us.",
+    "flexibility": {
+      "title": "Our Flexibility",
+      "description": "Whether you're in the idea phase, ready to scale, or looking to open international markets, SByF can integrate at any point in the process to offer you the experience and resources you need."
+    }
+  },
+  "process": {
+    "title": "Our Process",
+    "subtitle": "Project Phases",
+    "phases": {
+      "1": {
+        "title": "Conceptualization",
+        "description": "We transform your idea into a solid and actionable project",
+        "items": [
+          "Market and trend analysis",
+          "Concept validation",
+          "Feasibility studies",
+          "Strategic planning"
+        ]
+      },
+      "2": {
+        "title": "Branding",
+        "description": "We create a powerful and memorable identity",
+        "items": [
+          "Complete design package: logos, labels, packaging, and marketing materials",
+          "Storytelling and brand positioning",
+          "Designs ready to comply with regulations and standards"
+        ]
+      },
+      "3": {
+        "title": "Formulation",
+        "description": "We develop products ready to succeed in the market",
+        "items": [
+          "R&D and recipe formulation",
+          "Iterative testing and adjustments",
+          "Shelf life and quality stability tests",
+          "Production scaling"
+        ]
+      },
+      "4": {
+        "title": "Cataloging",
+        "description": "We position your product in the right channels",
+        "items": [
+          "Online marketplace strategy",
+          "On-premise and off-premise channel positioning",
+          "SKU management and product catalog creation"
+        ]
+      },
+      "5": {
+        "title": "Distribution",
+        "description": "We deliver your product to your consumer",
+        "items": [
+          "National and regional distribution networks",
+          "Partnerships with retailers and on-premise operators",
+          "Logistics planning and execution"
+        ]
+      },
+      "6": {
+        "title": "Export",
+        "description": "We open your brand to new markets",
+        "items": [
+          "Export compliance and documentation",
+          "International distribution channels",
+          "Foreign market entry strategy and guidance"
+        ]
+      }
+    }
+  },
+  "cta": {
+    "ready": "Ready to transform your idea?",
+    "description": "Contact us today and discover how we can help you take your product to the next level.",
+    "button": "Start My Project"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "company": "Company",
+      "message": "Message",
+      "phase": "What phase are you in?",
+      "submit": "Send message"
+    },
+    "phases": {
+      "idea": "I have an idea",
+      "branding": "I need branding",
+      "formulation": "I require formulation",
+      "production": "Ready to produce",
+      "distribution": "Looking for distribution",
+      "export": "Want to export"
+    }
+  },
+  "footer": {
+    "tagline": "Your comprehensive partner in beverages and fermented products",
+    "quickLinks": "Quick Links",
+    "services": "Services",
+    "contact": "Contact",
+    "rights": "All rights reserved"
+  }
+}

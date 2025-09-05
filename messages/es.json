@@ -1,0 +1,119 @@
+{
+  "navigation": {
+    "home": "Inicio",
+    "about": "Nosotros",
+    "process": "Proceso",
+    "services": "Servicios",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "title": "De la Idea a la Exportación",
+    "subtitle": "Tu Socio Integral en Bebidas y Fermentados",
+    "description": "Transformamos tu visión en productos exitosos. Desde la conceptualización hasta la exportación, te acompañamos en cada paso del camino.",
+    "cta": "Conoce Nuestro Proceso",
+    "ctaSecondary": "Contáctanos"
+  },
+  "about": {
+    "title": "Quiénes Somos",
+    "description": "Saints Bebidas y Fermentados (SByF) es una empresa integral de desarrollo de productos especializada en bebidas y proyectos de fermentación.",
+    "mission": "Desde la semilla de una idea hasta convertirte en una marca lista para exportar, te acompañamos en cada etapa del camino, o nos integramos exactamente en el punto donde nos necesites.",
+    "flexibility": {
+      "title": "Nuestra Flexibilidad",
+      "description": "Ya sea que estés en la fase de idea, listo para escalar o buscando abrir mercados internacionales, SByF puede integrarse en cualquier punto del proceso para ofrecerte la experiencia y los recursos que necesitas."
+    }
+  },
+  "process": {
+    "title": "Nuestro Proceso",
+    "subtitle": "Fases del Proyecto",
+    "phases": {
+      "1": {
+        "title": "Conceptualización",
+        "description": "Transformamos tu idea en un proyecto sólido y accionable",
+        "items": [
+          "Análisis de mercado y tendencias",
+          "Validación de concepto",
+          "Estudios de factibilidad",
+          "Planeación estratégica"
+        ]
+      },
+      "2": {
+        "title": "Branding",
+        "description": "Creamos una identidad poderosa y memorable",
+        "items": [
+          "Paquete completo de diseño: logotipos, etiquetas, empaques y materiales de marketing",
+          "Storytelling y posicionamiento de marca",
+          "Diseños listos para cumplir con regulaciones y normativas"
+        ]
+      },
+      "3": {
+        "title": "Formulación",
+        "description": "Desarrollamos productos listos para triunfar en el mercado",
+        "items": [
+          "I+D y formulación de recetas",
+          "Pruebas iterativas y ajustes",
+          "Pruebas de vida útil y estabilidad de calidad",
+          "Escalamiento para producción"
+        ]
+      },
+      "4": {
+        "title": "Catalogación",
+        "description": "Posicionamos tu producto en los canales adecuados",
+        "items": [
+          "Estrategia para marketplaces en línea",
+          "Posicionamiento en canales on-premise y off-premise",
+          "Gestión de SKUs y creación de catálogos de producto"
+        ]
+      },
+      "5": {
+        "title": "Distribución",
+        "description": "Llevamos tu producto hasta tu consumidor",
+        "items": [
+          "Redes de distribución nacional y regional",
+          "Alianzas con minoristas y operadores on-premise",
+          "Planeación y ejecución logística"
+        ]
+      },
+      "6": {
+        "title": "Exportación",
+        "description": "Abrimos tu marca a nuevos mercados",
+        "items": [
+          "Cumplimiento y documentación para exportación",
+          "Canales de distribución internacional",
+          "Estrategia y guía para la entrada a mercados extranjeros"
+        ]
+      }
+    }
+  },
+  "cta": {
+    "ready": "¿Listo para transformar tu idea?",
+    "description": "Contáctanos hoy y descubre cómo podemos ayudarte a llevar tu producto al siguiente nivel.",
+    "button": "Iniciar mi Proyecto"
+  },
+  "contact": {
+    "title": "Contáctanos",
+    "form": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "company": "Empresa",
+      "message": "Mensaje",
+      "phase": "¿En qué fase te encuentras?",
+      "submit": "Enviar mensaje"
+    },
+    "phases": {
+      "idea": "Tengo una idea",
+      "branding": "Necesito branding",
+      "formulation": "Requiero formulación",
+      "production": "Listo para producir",
+      "distribution": "Busco distribución",
+      "export": "Quiero exportar"
+    }
+  },
+  "footer": {
+    "tagline": "Tu socio integral en bebidas y fermentados",
+    "quickLinks": "Enlaces Rápidos",
+    "services": "Servicios",
+    "contact": "Contacto",
+    "rights": "Todos los derechos reservados"
+  }
+}
